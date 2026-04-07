@@ -17,7 +17,7 @@
             --accent-primary: #00e6ff; 
             --accent-secondary: #00ff88; 
             --border-color: rgba(255, 255, 255, 0.05); 
-            --sidebar-width: 300px;
+            --sidebar-width: 320px;
             --transition-speed: 0.3s;
         }
 
@@ -71,22 +71,62 @@
 
         .academy-logo-icon { font-size: 2rem; }
 
-        .sidebar-section-title {
-            font-size: 0.8rem;
-            color: rgba(255, 255, 255, 0.4);
-            text-transform: uppercase;
-            letter-spacing: 2px;
-            margin-bottom: 10px;
-            margin-top: 15px;
-            padding-left: 15px;
+        .sidebar-scroll-area {
+            flex-grow: 1;
+            overflow-y: auto;
+            padding-right: 5px;
+        }
+        .sidebar-scroll-area::-webkit-scrollbar { width: 4px; }
+        .sidebar-scroll-area::-webkit-scrollbar-thumb { background: rgba(255,255,255,0.1); border-radius: 4px; }
+
+        .class-group {
+            margin-bottom: 15px;
+        }
+
+        .sidebar-section-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 12px 15px;
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(255,255,255,0.05);
+            border-radius: 10px;
+            cursor: pointer;
+            font-weight: 700;
+            font-size: 0.95rem;
+            color: var(--text-heading);
+            margin-bottom: 8px;
+            transition: all var(--transition-speed);
+            user-select: none;
+        }
+
+        .sidebar-section-header:hover {
+            background: rgba(255, 255, 255, 0.08);
+            border-color: rgba(0, 230, 255, 0.3);
+        }
+
+        .class-progress {
+            font-size: 0.75rem;
+            color: var(--accent-secondary);
+            background: rgba(0, 255, 136, 0.1);
+            padding: 4px 10px;
+            border-radius: 12px;
+            font-family: 'Fira Code', monospace;
             font-weight: 700;
         }
 
-        .nav-list {
+        .nav-list-group {
             list-style: none;
             display: flex;
             flex-direction: column;
             gap: 8px;
+            overflow: hidden;
+            transition: max-height 0.4s ease;
+            max-height: 500px;
+        }
+
+        .nav-list-group.collapsed {
+            max-height: 0;
         }
 
         .nav-item {
@@ -95,7 +135,7 @@
             border-radius: 12px;
             color: var(--text-main);
             font-weight: 600;
-            font-size: 0.95rem;
+            font-size: 0.9rem;
             transition: all var(--transition-speed) ease;
             position: relative;
             display: flex;
@@ -118,6 +158,7 @@
         .class-status-icon {
             font-size: 0.8rem;
             opacity: 0.5;
+            transition: color 0.2s ease;
         }
 
         .nav-item.active .class-status-icon {
@@ -592,6 +633,11 @@
             .comic-panel.full-width { flex-direction: column; }
         }
 
+        @keyframes blink {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.2; }
+        }
+
         /* Graduation Screen */
         #graduation-screen {
             text-align: center;
@@ -676,13 +722,56 @@
             <span>MJM Group<br>Vibe Coding Class</span>
         </div>
         
-        <ul class="nav-list" id="nav-list">
-            <div class="sidebar-section-title">Class 1</div>
-            <li class="nav-item active" data-class="intro">1. What is Vibe Coding? (1/3) <span class="class-status-icon">▶</span></li>
-            <li class="nav-item" data-class="vocab">2. Essential Coding Terms (2/3) <span class="class-status-icon">○</span></li>
-            <li class="nav-item" data-class="action">3. Your First Vibe Project (3/3) <span class="class-status-icon">○</span></li>
-            <li class="nav-item" data-class="graduation">🏆 Class 1 Graduation & Next Chapter Content <span class="class-status-icon">🎓</span></li>
-        </ul>
+        <div class="sidebar-scroll-area" id="sidebar-nav-container">
+            
+            <div class="class-group">
+                <div class="sidebar-section-header" onclick="toggleGroup(this)">
+                    <div style="display: flex; align-items: center; gap: 8px;">
+                        <span class="toggle-arrow" style="font-size: 0.8rem; transition: transform 0.3s;">▼</span>
+                        <span>Class 1</span>
+                    </div>
+                    <span class="class-progress" id="progress-class1">0/3</span>
+                </div>
+                <ul class="nav-list-group" id="group-class1">
+                    <li class="nav-item active" data-class="intro">1. What is Vibe Coding? (1/3) <span class="class-status-icon">▶</span></li>
+                    <li class="nav-item" data-class="vocab">2. Essential Coding Terms (2/3) <span class="class-status-icon">○</span></li>
+                    <li class="nav-item" data-class="action">3. Your First Vibe Project (3/3) <span class="class-status-icon">○</span></li>
+                    <li class="nav-item" data-class="graduation">🏆 Class 1 Graduation & Next Chapter Content <span class="class-status-icon">🎓</span></li>
+                </ul>
+            </div>
+
+            <div class="class-group">
+                <div class="sidebar-section-header" onclick="toggleGroup(this)">
+                    <div style="display: flex; align-items: center; gap: 8px;">
+                        <span class="toggle-arrow" style="font-size: 0.8rem; transition: transform 0.3s; transform: rotate(-90deg);">▼</span>
+                        <span>Class 2</span>
+                    </div>
+                    <span class="class-progress" id="progress-class2">0/3</span>
+                </div>
+                <ul class="nav-list-group collapsed" id="group-class2">
+                    <li class="nav-item" data-class="c2-link">1. Drag &amp; Drop Function <span class="class-status-icon">○</span></li>
+                    <li class="nav-item" data-class="c2-live">2. Dashboard Function <span class="class-status-icon">○</span></li>
+                    <li class="nav-item" data-class="c2-claude">3. Generate Report Function <span class="class-status-icon">○</span></li>
+                    <li class="nav-item" data-class="c2-grad">🏆 Class 2 Graduation &amp; Next Chapter Content <span class="class-status-icon">🎓</span></li>
+                </ul>
+            </div>
+
+            <div class="class-group">
+                <div class="sidebar-section-header" onclick="toggleGroup(this)">
+                    <div style="display: flex; align-items: center; gap: 8px;">
+                        <span class="toggle-arrow" style="font-size: 0.8rem; transition: transform 0.3s; transform: rotate(-90deg);">▼</span>
+                        <span>Class 3</span>
+                    </div>
+                    <span class="class-progress" id="progress-class3">0/3</span>
+                </div>
+                <ul class="nav-list-group collapsed" id="group-class3">
+                    <li class="nav-item" data-class="c3-pages">1. Linking Multiple Pages <span class="class-status-icon">○</span></li>
+                    <li class="nav-item" data-class="c3-live">2. Going Live <span class="class-status-icon">○</span></li>
+                    <li class="nav-item" data-class="c3-claude">3. Add Claude Code in VS Code <span class="class-status-icon">○</span></li>
+                </ul>
+            </div>
+
+        </div>
     </aside>
     <div id="sidebar-overlay"></div>
 
@@ -984,47 +1073,733 @@
 
                     <ul style="color: #333; padding-left: 20px; font-size: 1.05rem;">
                         <li style="margin-bottom: 15px;">
-                            <strong>1. Linking Multiple Pages:</strong><br>
-                            <span style="font-size: 0.95rem; color: #555;">How to code more than one HTML file and link them together to create logic and flow between pages.</span>
+                            <strong>1. Add Functions to the Webpage:</strong><br>
+                            <span style="font-size: 0.95rem; color: #555;">Learn how to instruct AI to add brand-new features on top of your existing webpage.</span>
                         </li>
                         <li style="margin-bottom: 15px;">
-                            <strong>2. Going Live:</strong><br>
-                            <span style="font-size: 0.95rem; color: #555;">How to publish your code onto the live web so anyone with a link can visit your webpage!</span>
+                            <strong>2. Linking Multiple Pages:</strong><br>
+                            <span style="font-size: 0.95rem; color: #555;">How to code more than one HTML file and link them together to create logic and flow between pages.</span>
                         </li>
                         <li>
-                            <strong>3. Install Claude Code inside VS Code:</strong><br>
-                            <span style="font-size: 0.95rem; color: #555;">Set up the Claude Code extension directly in VS Code — so you can chat with AI and write code all in one window, no more switching between two apps!</span>
+                            <strong>3. Going Live:</strong><br>
+                            <span style="font-size: 0.95rem; color: #555;">How to publish your code onto the live web so anyone with a link can visit your webpage!</span>
                         </li>
                     </ul>
                 </div>
             </div>
         </section>
 
+        <section class="content-section" id="content-c2-link">
+            <h2 style="font-size: 2.5rem; margin-bottom: 10px; color: var(--accent-primary);">Supercharge Your Webpage with New Features!</h2>
+            <p style="font-size: 1.1rem; margin-bottom: 30px;">Time to level up. In this lesson, you'll learn how to instruct AI to <strong>add brand-new functions on top of the webpage you already built</strong> — without touching a single line of your existing code.</p>
+
+            <!-- ===== WHAT WE ARE BUILDING ===== -->
+            <div style="background: rgba(0,230,255,0.04); border: 1px solid rgba(0,230,255,0.15); border-radius: 16px; padding: 30px 30px 35px; margin-bottom: 30px;">
+                <h3 style="text-align: center; color: var(--accent-secondary); margin-bottom: 30px; font-size: 1.8rem;">🎯 What we are building today:</h3>
+                
+                <div class="concept-card-wrapper" style="grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 25px; margin-bottom: 0;">
+                    <div style="display: flex; flex-direction: column; align-items: center;">
+                        <div style="background: var(--accent-secondary); color: #000; width: 40px; height: 40px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 1.2rem; z-index: 1; position: relative;">1</div>
+                        <div class="concept-card" style="text-align: center; margin-top: -20px; padding-top: 35px; width: 100%; height: 100%;">
+                            <span class="emoji-icon" style="font-size: 2.5rem; display: block; margin-bottom: 10px;">📸</span>
+                            <h3>Drag &amp; Drop</h3>
+                            <p>A zone to drag and drop photo files, display the uploaded photo, and write a rating comment.</p>
+                        </div>
+                    </div>
+                    <div style="display: flex; flex-direction: column; align-items: center;">
+                        <div style="background: var(--accent-secondary); color: #000; width: 40px; height: 40px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 1.2rem; z-index: 1; position: relative;">2</div>
+                        <div class="concept-card" style="text-align: center; margin-top: -20px; padding-top: 35px; width: 100%; height: 100%;">
+                            <span class="emoji-icon" style="font-size: 2.5rem; display: block; margin-bottom: 10px;">📊</span>
+                            <h3>Dashboard Counter</h3>
+                            <p>A live dashboard section that automatically counts how many files have been attached.</p>
+                        </div>
+                    </div>
+                    <div style="display: flex; flex-direction: column; align-items: center;">
+                        <div style="background: var(--accent-secondary); color: #000; width: 40px; height: 40px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 1.2rem; z-index: 1; position: relative;">3</div>
+                        <div class="concept-card" style="text-align: center; margin-top: -20px; padding-top: 35px; width: 100%; height: 100%;">
+                            <span class="emoji-icon" style="font-size: 2.5rem; display: block; margin-bottom: 10px;">🖨️</span>
+                            <h3>Print Button</h3>
+                            <p>A functional button that allows users to directly print the dashboard view.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ===== NOW LET'S DO IT - centred heading, same visual treatment ===== -->
+            <div style="background: rgba(0,255,136,0.03); border: 1px solid rgba(0,255,136,0.15); border-radius: 16px; padding: 30px; margin-bottom: 30px;">
+                <h3 style="text-align: center; color: var(--accent-secondary); margin-bottom: 30px; font-size: 1.8rem;">✨ Now let's do it step by step~</h3>
+            
+                <div style="display: flex; flex-direction: column; gap: 24px;">
+
+                    <!-- STEP 1 -->
+                    <div style="background: var(--bg-card); border: 1px solid var(--border-color); border-radius: 14px; overflow: hidden;">
+                        <div style="display: flex; align-items: stretch;">
+                            <div style="background: rgba(0,230,255,0.08); border-right: 1px solid rgba(0,230,255,0.15); padding: 20px 22px; display: flex; flex-direction: column; align-items: center; justify-content: center; min-width: 90px; gap: 6px; flex-shrink: 0;">
+                                <div style="background: var(--accent-primary); color: #000; width: 32px; height: 32px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 1rem;">1</div>
+                                <span style="font-size: 0.7rem; color: var(--accent-primary); font-weight: 700; text-transform: uppercase; letter-spacing: 1px; text-align: center;">Step</span>
+                            </div>
+                            <div style="padding: 20px 24px; flex-grow: 1;">
+                                <h4 style="color: var(--text-heading); margin-bottom: 8px; font-size: 1.15rem;">📎 Attach your project file to the AI</h4>
+                                <p style="margin: 0 0 18px; font-size: 0.95rem; color: var(--text-main);">Drag and drop your <code>index.html</code> file from Class 1 directly into the AI chat. This lets the AI read your existing code so it knows exactly what to build on top of.</p>
+                                
+                                <div style="background: #0d1117; border-radius: 12px; border: 1px solid #30363d; overflow: hidden; max-width: 480px;">
+                                    <div style="background: #161b22; padding: 8px 14px; border-bottom: 1px solid #30363d; display: flex; align-items: center; gap: 8px;">
+                                        <div style="width: 10px; height: 10px; background: #ff5f56; border-radius: 50%;"></div>
+                                        <div style="width: 10px; height: 10px; background: #ffbd2e; border-radius: 50%;"></div>
+                                        <div style="width: 10px; height: 10px; background: #27c93f; border-radius: 50%;"></div>
+                                        <span style="font-size: 0.75rem; color: #8b949e; margin-left: 6px;">Claude AI — Chat</span>
+                                    </div>
+                                    <div style="padding: 14px 16px; display: flex; flex-direction: column; gap: 10px;">
+                                        <div style="display: inline-flex; align-items: center; gap: 8px; background: rgba(0,230,255,0.08); border: 1px solid rgba(0,230,255,0.25); border-radius: 8px; padding: 8px 14px; width: fit-content;">
+                                            <span style="font-size: 1.3rem;">📄</span>
+                                            <div>
+                                                <div style="font-size: 0.8rem; font-weight: 700; color: var(--accent-primary);">index.html</div>
+                                                <div style="font-size: 0.7rem; color: #8b949e;">Your Class 1 project</div>
+                                            </div>
+                                            <span style="font-size: 0.7rem; background: rgba(0,255,136,0.15); color: var(--accent-secondary); padding: 2px 7px; border-radius: 10px; margin-left: 4px; font-weight: 700;">✓ Attached</span>
+                                        </div>
+                                        <div style="border: 2px dashed rgba(0,230,255,0.25); border-radius: 8px; padding: 10px 14px; text-align: center; font-size: 0.8rem; color: #8b949e;">
+                                            ⬆️ Drag &amp; drop your <strong style="color: var(--accent-primary);">index.html</strong> here, or click to browse
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="warning-box" style="margin-top: 14px; font-size: 0.85rem;">
+                                    💡 <strong>Where is my file?</strong> Go to your <strong>Project 1</strong> folder on your Desktop — your <code>index.html</code> is inside there!
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- STEP 2 -->
+                    <div style="background: var(--bg-card); border: 1px solid var(--border-color); border-radius: 14px; overflow: hidden;">
+                        <div style="display: flex; align-items: stretch;">
+                            <div style="background: rgba(0,255,136,0.06); border-right: 1px solid rgba(0,255,136,0.15); padding: 20px 22px; display: flex; flex-direction: column; align-items: center; justify-content: center; min-width: 90px; gap: 6px; flex-shrink: 0;">
+                                <div style="background: var(--accent-secondary); color: #000; width: 32px; height: 32px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 1rem;">2</div>
+                                <span style="font-size: 0.7rem; color: var(--accent-secondary); font-weight: 700; text-transform: uppercase; letter-spacing: 1px; text-align: center;">Step</span>
+                            </div>
+                            <div style="padding: 20px 24px; flex-grow: 1;">
+                                <h4 style="color: var(--text-heading); margin-bottom: 8px; font-size: 1.15rem;">💬 Send the add-on prompt</h4>
+                                <p style="margin-bottom: 16px; font-size: 0.95rem; color: var(--text-main);">Tell the AI to <strong style="color: var(--accent-secondary);">add on</strong> to your existing file — not replace it! Here is what the message looks like:</p>
+
+                                <!-- Mock chat graphic -->
+                                <div style="background: #0d1117; border-radius: 12px; border: 1px solid #30363d; overflow: hidden; max-width: 580px; margin-bottom: 20px;">
+                                    <div style="background: #161b22; padding: 8px 14px; border-bottom: 1px solid #30363d; display: flex; align-items: center; gap: 8px;">
+                                        <div style="width: 10px; height: 10px; background: #ff5f56; border-radius: 50%;"></div>
+                                        <div style="width: 10px; height: 10px; background: #ffbd2e; border-radius: 50%;"></div>
+                                        <div style="width: 10px; height: 10px; background: #27c93f; border-radius: 50%;"></div>
+                                        <span style="font-size: 0.75rem; color: #8b949e; margin-left: 6px;">Claude AI — Chat</span>
+                                    </div>
+                                    <div style="padding: 14px 16px;">
+                                        <div style="display: inline-flex; align-items: center; gap: 6px; background: rgba(0,230,255,0.06); border: 1px solid rgba(0,230,255,0.2); border-radius: 6px; padding: 5px 10px; margin-bottom: 10px; font-size: 0.75rem; color: var(--accent-primary);">
+                                            📄 <strong>index.html</strong> <span style="color: #8b949e;">(attached)</span>
+                                        </div>
+                                        <div style="background: #21262d; border-radius: 0 12px 12px 12px; padding: 14px 16px; font-size: 0.87rem; color: #e6edf3; line-height: 1.7; border-left: 3px solid var(--accent-secondary);">
+                                            The attached file is my current webpage. <strong style="color: #fff;">Do not change any existing code or logic.</strong> Only add on the following new feature:<br><br>
+                                            <span style="color: var(--accent-secondary); font-weight: 700;">Drag &amp; Drop Function —</span> A drag-and-drop zone where users can upload photo files. Once a photo is dropped, display it on the page alongside a text box for the user to write a rating comment.<br><br>
+                                            <span style="color: #e6edf3; font-size: 0.82rem;">Give me the full updated code to copy and paste directly into VS Code.</span>
+                                        </div>
+                                        <div style="display: flex; align-items: center; justify-content: space-between; margin-top: 10px; gap: 10px;">
+                                            <button onclick="copyPromptText()" style="background: rgba(0,255,136,0.12); color: var(--accent-secondary); border: 1px solid rgba(0,255,136,0.3); padding: 7px 16px; border-radius: 8px; cursor: pointer; display: flex; align-items: center; gap: 6px; font-weight: 700; font-size: 0.8rem; transition: background 0.2s;">
+                                                <span id="copy-icon">📋</span> <span id="copy-text">Copy Prompt</span>
+                                            </button>
+                                            <div style="background: var(--accent-secondary); color: #000; font-weight: 700; font-size: 0.8rem; padding: 7px 18px; border-radius: 20px;">Send ➤</div>
+                                        </div>
+                                        <!-- Remark under copy button -->
+                                        <p style="margin-top: 8px; font-size: 0.78rem; color: #8b949e; font-style: italic;">👆 Click <strong style="color: var(--accent-secondary);">Copy Prompt</strong> to copy the text above — then paste it directly into your AI chat and hit Send!</p>
+                                    </div>
+                                </div>
+
+                                <!-- Key phrases box -->
+                                <div style="background: rgba(255,215,0,0.06); border: 1px solid rgba(255,215,0,0.25); border-radius: 10px; padding: 16px 18px;">
+                                    <p style="font-size: 0.85rem; font-weight: 700; color: #ffd700; margin-bottom: 12px;">⚠️ Two key phrases to always include in your prompt:</p>
+                                    <div style="display: flex; flex-direction: column; gap: 10px;">
+                                        <div style="display: flex; gap: 12px; align-items: flex-start; background: rgba(0,0,0,0.2); padding: 10px 14px; border-radius: 8px;">
+                                            <span style="background: #ffd700; color: #000; font-weight: 800; font-size: 0.75rem; padding: 2px 8px; border-radius: 10px; flex-shrink: 0; margin-top: 2px;">1</span>
+                                            <span style="font-size: 0.87rem; color: #ffeba0;"><em>"Do not change any existing code or logic"</em> — this tells the AI to <strong>add on only</strong>, keeping everything you already built safe.</span>
+                                        </div>
+                                        <div style="display: flex; gap: 12px; align-items: flex-start; background: rgba(0,0,0,0.2); padding: 10px 14px; border-radius: 8px;">
+                                            <span style="background: #ffd700; color: #000; font-weight: 800; font-size: 0.75rem; padding: 2px 8px; border-radius: 10px; flex-shrink: 0; margin-top: 2px;">2</span>
+                                            <span style="font-size: 0.87rem; color: #ffeba0;"><em>"Give me the full updated code to copy and paste directly into VS Code"</em> — always ask for the <strong>complete file</strong> so you can simply delete the old code and paste the new version in one go.</span>
+                                        </div>
+                                    </div>
+                                </div>
+
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- STEP 3 -->
+                    <div style="background: var(--bg-card); border: 1px solid var(--border-color); border-radius: 14px; overflow: hidden;">
+                        <div style="display: flex; align-items: stretch;">
+                            <div style="background: rgba(255,180,0,0.06); border-right: 1px solid rgba(255,180,0,0.15); padding: 20px 22px; display: flex; flex-direction: column; align-items: center; justify-content: center; min-width: 90px; gap: 6px; flex-shrink: 0;">
+                                <div style="background: #ffbd2e; color: #000; width: 32px; height: 32px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 1rem;">3</div>
+                                <span style="font-size: 0.7rem; color: #ffbd2e; font-weight: 700; text-transform: uppercase; letter-spacing: 1px; text-align: center;">Step</span>
+                            </div>
+                            <div style="padding: 20px 24px; flex-grow: 1;">
+                                <h4 style="color: var(--text-heading); margin-bottom: 8px; font-size: 1.15rem;">🤖 Wait for the AI to finish — then copy the full code</h4>
+                                <p style="margin-bottom: 16px; font-size: 0.95rem; color: var(--text-main);">The AI will reply with your updated code. A <strong style="color: #ffbd2e;">full, complete code</strong> always starts with <code>&lt;!DOCTYPE html&gt;</code> at the very top and ends with <code>&lt;/html&gt;</code> at the very bottom. Use these as your checkpoints!</p>
+
+                                <!-- Mock AI reply graphic -->
+                                <div style="background: #0d1117; border-radius: 12px; border: 1px solid #30363d; overflow: hidden; max-width: 580px; margin-bottom: 16px;">
+                                    <div style="background: #161b22; padding: 8px 14px; border-bottom: 1px solid #30363d; display: flex; align-items: center; gap: 8px;">
+                                        <div style="width: 10px; height: 10px; background: #ff5f56; border-radius: 50%;"></div>
+                                        <div style="width: 10px; height: 10px; background: #ffbd2e; border-radius: 50%;"></div>
+                                        <div style="width: 10px; height: 10px; background: #27c93f; border-radius: 50%;"></div>
+                                        <span style="font-size: 0.75rem; color: #8b949e; margin-left: 6px;">Claude AI — Chat</span>
+                                    </div>
+                                    <div style="padding: 14px 16px;">
+                                        <!-- AI avatar + label -->
+                                        <div style="display: flex; align-items: center; gap: 8px; margin-bottom: 10px;">
+                                            <div style="width: 26px; height: 26px; border-radius: 50%; background: linear-gradient(135deg, #cc785c, #c96442); display: flex; align-items: center; justify-content: center; font-size: 0.7rem; font-weight: 800; color: #fff; flex-shrink: 0;">AI</div>
+                                            <span style="font-size: 0.75rem; color: #8b949e;">Claude</span>
+                                            <span style="font-size: 0.7rem; background: rgba(0,255,136,0.12); color: var(--accent-secondary); padding: 1px 8px; border-radius: 10px; font-weight: 700;">✓ Finished</span>
+                                        </div>
+                                        <!-- AI reply text -->
+                                        <div style="font-size: 0.85rem; color: #e6edf3; margin-bottom: 10px; line-height: 1.5;">Here is your updated full code with the Drag &amp; Drop feature added:</div>
+                                        <!-- Code block -->
+                                        <div style="background: #1e1e1e; border-radius: 8px; border: 1px solid #333; overflow: hidden; font-family: 'Fira Code', monospace; font-size: 0.8rem;">
+                                            <!-- Code toolbar -->
+                                            <div style="background: #2d2d2d; padding: 6px 12px; display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid #333;">
+                                                <span style="color: #8b949e; font-size: 0.72rem;">index.html</span>
+                                                <span style="background: rgba(255,255,255,0.1); color: #ccc; padding: 3px 10px; border-radius: 4px; font-size: 0.72rem; cursor: default;">📋 Copy code</span>
+                                            </div>
+                                            <!-- First line - highlighted green -->
+                                            <div style="padding: 10px 14px 4px; display: flex; gap: 12px; align-items: baseline; background: rgba(0,255,136,0.05); border-left: 3px solid var(--accent-secondary);">
+                                                <span style="color: #555; font-size: 0.7rem; min-width: 16px;">1</span>
+                                                <span style="color: var(--accent-secondary); font-weight: 700;">&lt;!DOCTYPE html&gt;</span>
+                                                <span style="margin-left: 8px; background: rgba(0,255,136,0.15); color: var(--accent-secondary); font-size: 0.68rem; padding: 1px 7px; border-radius: 8px; font-family: 'Poppins', sans-serif;">✓ Start here</span>
+                                            </div>
+                                            <div style="padding: 2px 14px; display: flex; gap: 12px;"><span style="color: #555; font-size: 0.7rem; min-width: 16px;">2</span><span style="color: #569cd6;">&lt;html</span> <span style="color: #9cdcfe;">lang</span><span style="color: #d4d4d4;">=</span><span style="color: #ce9178;">"en"</span><span style="color: #569cd6;">&gt;</span></div>
+                                            <div style="padding: 2px 14px; display: flex; gap: 12px;"><span style="color: #555; font-size: 0.7rem; min-width: 16px;">3</span><span style="color: #569cd6;">&nbsp;&nbsp;&lt;head&gt;</span></div>
+                                            <div style="padding: 2px 14px; display: flex; gap: 12px;"><span style="color: #555; font-size: 0.7rem; min-width: 16px;">4</span><span style="color: #d4d4d4;">&nbsp;&nbsp;&nbsp;&nbsp;&lt;<span style="color: #569cd6;">title</span>&gt;My Project&lt;/<span style="color: #569cd6;">title</span>&gt;</span></div>
+                                            <div style="padding: 2px 14px; display: flex; gap: 12px;"><span style="color: #555; font-size: 0.7rem; min-width: 16px;">5</span><span style="color: #d4d4d4;">&nbsp;&nbsp;&nbsp;&nbsp;&lt;<span style="color: #569cd6;">style</span>&gt; ... &lt;/<span style="color: #569cd6;">style</span>&gt;</span></div>
+                                            <div style="padding: 2px 14px; display: flex; gap: 12px;"><span style="color: #555; font-size: 0.7rem; min-width: 16px;">6</span><span style="color: #569cd6;">&nbsp;&nbsp;&lt;/head&gt;</span></div>
+                                            <div style="padding: 2px 14px; display: flex; gap: 12px;"><span style="color: #555; font-size: 0.7rem; min-width: 16px;">7</span><span style="color: #569cd6;">&nbsp;&nbsp;&lt;body&gt;</span></div>
+                                            <!-- Middle truncated -->
+                                            <div style="padding: 4px 14px; display: flex; gap: 12px; align-items: center; background: rgba(255,255,255,0.02);">
+                                                <span style="color: #555; font-size: 0.7rem; min-width: 16px;">...</span>
+                                                <span style="color: #555; font-size: 0.72rem; font-style: italic; font-family: 'Poppins', sans-serif;">— all your existing code + new drag &amp; drop feature —</span>
+                                            </div>
+                                            <div style="padding: 2px 14px; display: flex; gap: 12px;"><span style="color: #555; font-size: 0.7rem; min-width: 16px;">...</span><span style="color: #569cd6;">&nbsp;&nbsp;&lt;/body&gt;</span></div>
+                                            <!-- Last line - highlighted green -->
+                                            <div style="padding: 4px 14px 10px; display: flex; gap: 12px; align-items: baseline; background: rgba(0,255,136,0.05); border-left: 3px solid var(--accent-secondary);">
+                                                <span style="color: #555; font-size: 0.7rem; min-width: 16px;">...</span>
+                                                <span style="color: var(--accent-secondary); font-weight: 700;">&lt;/html&gt;</span>
+                                                <span style="margin-left: 8px; background: rgba(0,255,136,0.15); color: var(--accent-secondary); font-size: 0.68rem; padding: 1px 7px; border-radius: 8px; font-family: 'Poppins', sans-serif;">✓ End here</span>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- Two-panel warning: incomplete vs complete -->
+                                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 0;">
+                                    <!-- ⛔ Incomplete panel -->
+                                    <div style="background: rgba(255,95,86,0.07); border: 1px solid rgba(255,95,86,0.3); border-radius: 10px; padding: 14px 16px;">
+                                        <p style="font-size: 0.82rem; font-weight: 700; color: #ff5f56; margin-bottom: 10px;">⛔ NOT ready to copy yet</p>
+                                        <div style="background: #1e1e1e; border-radius: 6px; padding: 8px 12px; font-family: 'Fira Code', monospace; font-size: 0.75rem; color: #d4d4d4; line-height: 1.8; margin-bottom: 10px;">
+                                            <span style="color: var(--accent-secondary);">&lt;!DOCTYPE html&gt;</span><br>
+                                            <span style="color: #569cd6;">&lt;html&gt;</span><br>
+                                            <span style="color: #569cd6;">&nbsp;&nbsp;&lt;body&gt;</span><br>
+                                            <span style="color: #555;">&nbsp;&nbsp;&nbsp;&nbsp;...</span><br>
+                                            <span style="display: inline-flex; align-items: center; gap: 5px; margin-top: 4px;"><span style="width: 8px; height: 8px; border-radius: 50%; background: #00e6ff; display: inline-block; animation: blink 1s infinite;"></span><span style="color: #8b949e;">AI is still writing...</span></span>
+                                        </div>
+                                        <p style="font-size: 0.8rem; color: #ffb3b0; margin: 0;">The code is cut off — <code>&lt;/html&gt;</code> is missing at the bottom. The AI hasn't finished yet. <strong>Wait!</strong></p>
+                                    </div>
+                                    <!-- ✅ Complete panel -->
+                                    <div style="background: rgba(0,255,136,0.05); border: 1px solid rgba(0,255,136,0.25); border-radius: 10px; padding: 14px 16px;">
+                                        <p style="font-size: 0.82rem; font-weight: 700; color: var(--accent-secondary); margin-bottom: 10px;">✅ Ready to copy!</p>
+                                        <div style="background: #1e1e1e; border-radius: 6px; padding: 8px 12px; font-family: 'Fira Code', monospace; font-size: 0.75rem; color: #d4d4d4; line-height: 1.8; margin-bottom: 10px;">
+                                            <span style="color: var(--accent-secondary);">&lt;!DOCTYPE html&gt;</span><br>
+                                            <span style="color: #569cd6;">&lt;html&gt;</span><br>
+                                            <span style="color: #555;">&nbsp;&nbsp;...</span><br>
+                                            <span style="color: #569cd6;">&nbsp;&nbsp;&lt;/body&gt;</span><br>
+                                            <span style="color: var(--accent-secondary); font-weight: 700;">&lt;/html&gt;</span> <span style="color: var(--accent-secondary); font-size: 0.7rem;">← here!</span>
+                                        </div>
+                                        <p style="font-size: 0.8rem; color: #9de09d; margin: 0;">Both the start <em>and</em> the end are present. The AI has finished. <strong>Now copy &amp; paste!</strong></p>
+                                    </div>
+                                </div>
+
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- STEP 4 -->
+                    <div style="background: var(--bg-card); border: 1px solid var(--border-color); border-radius: 14px; overflow: hidden;">
+                        <div style="display: flex; align-items: stretch;">
+                            <div style="background: rgba(153,51,255,0.08); border-right: 1px solid rgba(153,51,255,0.2); padding: 20px 22px; display: flex; flex-direction: column; align-items: center; justify-content: center; min-width: 90px; gap: 6px; flex-shrink: 0;">
+                                <div style="background: #a855f7; color: #fff; width: 32px; height: 32px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 1rem;">4</div>
+                                <span style="font-size: 0.7rem; color: #a855f7; font-weight: 700; text-transform: uppercase; letter-spacing: 1px; text-align: center;">Step</span>
+                            </div>
+                            <div style="padding: 20px 24px; flex-grow: 1;">
+                                <h4 style="color: var(--text-heading); margin-bottom: 8px; font-size: 1.15rem;">💾 Paste into VS Code → Save → Hard Refresh</h4>
+                                <p style="margin-bottom: 18px; font-size: 0.95rem; color: var(--text-main);">Now take the full code from the AI and drop it into your project. Three quick actions and your new feature is live!</p>
+
+                                <!-- 3-action flow -->
+                                <div style="display: grid; grid-template-columns: 1fr auto 1fr auto 1fr; align-items: center; gap: 8px; margin-bottom: 20px;">
+
+                                    <!-- Action 1: Paste in VS Code -->
+                                    <div style="background: #1e1e1e; border: 1px solid #333; border-radius: 10px; overflow: hidden;">
+                                        <div style="background: #2d2d2d; padding: 6px 10px; display: flex; gap: 5px; align-items: center; border-bottom: 1px solid #333;">
+                                            <div style="width: 8px; height: 8px; background: #ff5f56; border-radius: 50%;"></div>
+                                            <div style="width: 8px; height: 8px; background: #ffbd2e; border-radius: 50%;"></div>
+                                            <div style="width: 8px; height: 8px; background: #27c93f; border-radius: 50%;"></div>
+                                            <span style="font-size: 0.65rem; color: #8b949e; margin-left: 4px;">index.html — VS Code</span>
+                                        </div>
+                                        <div style="padding: 10px 12px;">
+                                            <div style="font-family: 'Fira Code', monospace; font-size: 0.72rem; color: #d4d4d4; line-height: 1.6; background: rgba(168,85,247,0.08); border-radius: 4px; padding: 6px 8px; border-left: 2px solid #a855f7;">
+                                                <span style="color: var(--accent-secondary);">&lt;!DOCTYPE html&gt;</span><br>
+                                                <span style="color: #569cd6;">&lt;html&gt;</span><br>
+                                                <span style="color: #555;">&nbsp;&nbsp;... full code ...</span><br>
+                                                <span style="color: var(--accent-secondary);">&lt;/html&gt;</span>
+                                            </div>
+                                            <div style="margin-top: 8px; text-align: left;">
+                                                <span style="font-size: 0.75rem; color: #a855f7; font-weight: 700;">① Select All → Delete → Paste</span><br>
+                                                <div style="margin-top: 6px; display: flex; flex-direction: column; gap: 4px;">
+                                                    <span style="font-size: 0.68rem; color: #ccc;">In your VS Code file, press <span style="background: #3a3a3a; border: 1px solid #555; border-radius: 3px; padding: 1px 5px; font-family: 'Fira Code', monospace; color: #fff;">Ctrl+A</span> <span style="color: #8b949e;">(Cmd+A on Mac)</span> to <strong style="color: #fff;">select all</strong> the existing code.</span>
+                                                    <span style="font-size: 0.68rem; color: #ccc;">Press <span style="background: #3a3a3a; border: 1px solid #555; border-radius: 3px; padding: 1px 5px; font-family: 'Fira Code', monospace; color: #fff;">Delete</span> or <span style="background: #3a3a3a; border: 1px solid #555; border-radius: 3px; padding: 1px 5px; font-family: 'Fira Code', monospace; color: #fff;">Backspace</span> to <strong style="color: #ff9a9a;">clear everything</strong> — the file should now be blank.</span>
+                                                    <span style="font-size: 0.68rem; color: #ccc;">Then press <span style="background: #3a3a3a; border: 1px solid #555; border-radius: 3px; padding: 1px 5px; font-family: 'Fira Code', monospace; color: #fff;">Ctrl+V</span> <span style="color: #8b949e;">(Cmd+V on Mac)</span> to <strong style="color: var(--accent-secondary);">paste the new code</strong> in.</span>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <span style="font-size: 1.4rem; color: rgba(168,85,247,0.5); font-weight: 700; text-align: center;">→</span>
+
+                                    <!-- Action 2: Save -->
+                                    <div style="background: #1e1e1e; border: 1px solid #333; border-radius: 10px; padding: 14px 12px; text-align: center;">
+                                        <div style="font-size: 2rem; margin-bottom: 6px;">💾</div>
+                                        <div style="font-size: 0.75rem; color: #a855f7; font-weight: 700; margin-bottom: 4px;">② Save the file</div>
+                                        <div style="display: inline-block; background: #2d2d2d; border: 1px solid #444; border-radius: 5px; padding: 3px 10px; font-family: 'Fira Code', monospace; font-size: 0.7rem; color: #ccc;">Ctrl + S</div>
+                                        <div style="font-size: 0.65rem; color: #555; margin-top: 3px;">Cmd + S on Mac</div>
+                                    </div>
+
+                                    <span style="font-size: 1.4rem; color: rgba(168,85,247,0.5); font-weight: 700; text-align: center;">→</span>
+
+                                    <!-- Action 3: Hard Refresh -->
+                                    <div style="background: #1e1e1e; border: 1px solid #333; border-radius: 10px; overflow: hidden;">
+                                        <!-- Mock browser bar -->
+                                        <div style="background: #e0e0e0; padding: 5px 8px; display: flex; align-items: center; gap: 6px; border-bottom: 1px solid #ccc;">
+                                            <div style="width: 7px; height: 7px; background: #ff5f56; border-radius: 50%;"></div>
+                                            <div style="width: 7px; height: 7px; background: #ffbd2e; border-radius: 50%;"></div>
+                                            <div style="width: 7px; height: 7px; background: #27c93f; border-radius: 50%;"></div>
+                                            <div style="background: #fff; flex: 1; border-radius: 3px; padding: 2px 6px; font-size: 0.6rem; color: #666; font-family: monospace;">file:///Project_1/index.html</div>
+                                        </div>
+                                        <div style="background: #f4f4f4; padding: 10px 12px; text-align: center;">
+                                            <div style="font-size: 1.6rem; margin-bottom: 4px;">🔄</div>
+                                            <div style="font-size: 0.75rem; color: #a855f7; font-weight: 700; margin-bottom: 4px;">③ Hard Refresh</div>
+                                            <div style="display: inline-block; background: #2d2d2d; border: 1px solid #444; border-radius: 5px; padding: 3px 8px; font-family: 'Fira Code', monospace; font-size: 0.63rem; color: #ccc;">Ctrl+Shift+R</div>
+                                            <div style="font-size: 0.63rem; color: #777; margin-top: 2px;">Cmd+Shift+R on Mac</div>
+                                        </div>
+                                    </div>
+
+                                </div>
+
+                                <!-- Result banner -->
+                                <div style="background: rgba(0,255,136,0.07); border: 1px solid rgba(0,255,136,0.25); border-radius: 10px; padding: 12px 16px; display: flex; align-items: center; gap: 12px;">
+                                    <span style="font-size: 1.8rem; flex-shrink: 0;">🎉</span>
+                                    <div>
+                                        <p style="font-size: 0.9rem; font-weight: 700; color: var(--accent-secondary); margin-bottom: 2px;">Your new Drag &amp; Drop feature should now appear on your webpage!</p>
+                                        <p style="font-size: 0.82rem; color: var(--text-main); margin: 0;">If the page still looks the same, double-check that you <strong>saved</strong> the file first, then try the hard refresh again.</p>
+                                    </div>
+                                </div>
+
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+
+            <!-- IMPORTANT NOTES -->
+            <div style="background: rgba(255,95,86,0.05); border: 1px solid rgba(255,95,86,0.2); border-radius: 16px; padding: 26px 28px; margin-top: 0;">
+                <h3 style="color: #ff5f56; margin-bottom: 20px; font-size: 1.3rem;">📌 Important Notes</h3>
+                <div style="display: flex; flex-direction: column; gap: 12px;">
+
+                    <div style="display: flex; gap: 14px; align-items: flex-start; background: rgba(0,0,0,0.2); padding: 12px 16px; border-radius: 10px;">
+                        <span style="background: #ff5f56; color: #fff; font-weight: 800; font-size: 0.8rem; min-width: 26px; height: 26px; border-radius: 50%; display: flex; align-items: center; justify-content: center; flex-shrink: 0; margin-top: 1px;">1</span>
+                        <div style="font-size: 0.9rem; color: var(--text-main); line-height: 1.6;">
+                            <strong style="color: var(--text-heading);">Something doesn't work? Don't panic — just tell the AI.</strong><br>
+                            If a feature isn't behaving correctly (e.g. the drag-and-drop zone isn't responding), go back to the AI and describe the problem clearly:<br>
+                            <em style="color: #ffb3b0; display: block; margin-top: 6px; padding-left: 10px; border-left: 2px solid rgba(255,95,86,0.4);">"The drag-and-drop zone is not working. Please fix the logic and give me the full updated code."</em>
+                        </div>
+                    </div>
+
+                    <div style="display: flex; gap: 14px; align-items: flex-start; background: rgba(0,0,0,0.2); padding: 12px 16px; border-radius: 10px;">
+                        <span style="background: #ff5f56; color: #fff; font-weight: 800; font-size: 0.8rem; min-width: 26px; height: 26px; border-radius: 50%; display: flex; align-items: center; justify-content: center; flex-shrink: 0; margin-top: 1px;">2</span>
+                        <div style="font-size: 0.9rem; color: var(--text-main); line-height: 1.6;">
+                            <strong style="color: var(--text-heading);">Browser still showing the old version?</strong><br>
+                            First make sure you <strong>saved</strong> your file in VS Code (<code>Ctrl+S</code> / <code>Cmd+S</code>). Then do a <strong>Hard Refresh</strong> (<code>Ctrl+Shift+R</code> / <code>Cmd+Shift+R</code>) to force the browser to load your newest code — not the cached old version.
+                        </div>
+                    </div>
+
+                    <div style="display: flex; gap: 14px; align-items: flex-start; background: rgba(0,0,0,0.2); padding: 12px 16px; border-radius: 10px;">
+                        <span style="background: #ff5f56; color: #fff; font-weight: 800; font-size: 0.8rem; min-width: 26px; height: 26px; border-radius: 50%; display: flex; align-items: center; justify-content: center; flex-shrink: 0; margin-top: 1px;">3</span>
+                        <div style="font-size: 0.9rem; color: var(--text-main); line-height: 1.6;">
+                            <strong style="color: var(--text-heading);">Always paste the full code — not just the new part.</strong><br>
+                            Select all the existing code in VS Code (<code>Ctrl+A</code> / <code>Cmd+A</code>), delete it, then paste the full updated code from the AI. Never try to manually merge or stitch pieces of code together.
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+
+        </section>
+
+        <section class="content-section" id="content-c2-live">
+            <h2 style="font-size: 2.5rem; margin-bottom: 28px; color: var(--accent-primary);">📊 Now Let's Do the Dashboard Automatically</h2>
+
+            <!-- Intro -->
+            <div style="background: rgba(0,230,255,0.05); border: 1px solid rgba(0,230,255,0.2); border-radius: 14px; padding: 20px 24px; margin-bottom: 28px;">
+                <p style="font-size: 0.95rem; color: var(--text-main); line-height: 1.7; margin: 0;">
+                    A <strong style="color: var(--accent-primary);">Dashboard</strong> can automatically track and record every entry in real time. In this exercise, we will use it to <strong style="color: #fff;">count how many files have been attached</strong> through the drag &amp; drop zone.
+                </p>
+            </div>
+
+            <!-- Steps -->
+            <div style="display: flex; flex-direction: column; gap: 16px;">
+
+                <!-- STEP 1 -->
+                <div style="background: var(--bg-card); border: 1px solid var(--border-color); border-radius: 14px; overflow: hidden;">
+                    <div style="display: flex; align-items: stretch;">
+                        <div style="background: rgba(0,255,136,0.06); border-right: 1px solid rgba(0,255,136,0.15); padding: 20px 22px; display: flex; flex-direction: column; align-items: center; justify-content: center; min-width: 90px; gap: 6px; flex-shrink: 0;">
+                            <div style="background: var(--accent-secondary); color: #000; width: 32px; height: 32px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 1rem;">1</div>
+                            <span style="font-size: 0.7rem; color: var(--accent-secondary); font-weight: 700; text-transform: uppercase; letter-spacing: 1px; text-align: center;">Step</span>
+                        </div>
+                        <div style="padding: 20px 24px; flex-grow: 1;">
+                            <h4 style="color: var(--text-heading); margin-bottom: 10px; font-size: 1.15rem;">💬 Send the next prompt to the AI</h4>
+                            <p style="margin-bottom: 16px; font-size: 0.9rem; color: var(--text-main);">The drag &amp; drop function is done and VS Code is still open — no need to close anything. We continue right in the same AI chat. <strong style="color: #fff;">No need to attach the file again</strong> — just paste the prompt below and hit Send.</p>
+
+                            <!-- Prompt box -->
+                            <div style="background: #0d1117; border-radius: 12px; border: 1px solid #30363d; overflow: hidden; max-width: 580px; margin-bottom: 14px;">
+                                <div style="background: #161b22; padding: 8px 14px; border-bottom: 1px solid #30363d; display: flex; align-items: center; gap: 8px;">
+                                    <div style="width: 10px; height: 10px; background: #ff5f56; border-radius: 50%;"></div>
+                                    <div style="width: 10px; height: 10px; background: #ffbd2e; border-radius: 50%;"></div>
+                                    <div style="width: 10px; height: 10px; background: #27c93f; border-radius: 50%;"></div>
+                                    <span style="font-size: 0.75rem; color: #8b949e; margin-left: 6px;">Your message to Claude AI</span>
+                                </div>
+                                <div style="padding: 14px 16px; display: flex; gap: 10px; align-items: flex-start;">
+                                    <div style="width: 26px; height: 26px; border-radius: 50%; background: linear-gradient(135deg, #4c8eda, #6a5acd); display: flex; align-items: center; justify-content: center; font-size: 0.65rem; font-weight: 800; color: #fff; flex-shrink: 0; margin-top: 2px;">You</div>
+                                    <div style="background: #21262d; border-radius: 0 12px 12px 12px; padding: 14px 16px; font-size: 0.87rem; color: #e6edf3; line-height: 1.7; border-left: 3px solid var(--accent-secondary);">
+                                        <strong style="color: #fff;">Do not change any existing code or logic.</strong> Only add on the following new feature:<br><br>
+                                        <span style="color: var(--accent-secondary); font-weight: 700;">Dashboard Counter —</span> A dashboard section that displays a live counter showing how many photo files have been uploaded through the drag-and-drop zone. The counter should update automatically each time a new file is dropped.<br><br>
+                                        <span style="color: #e6edf3; font-size: 0.82rem;">Give me the full updated code to copy and paste directly into VS Code.</span>
+                                    </div>
+                                </div>
+                                <div style="display: flex; align-items: center; justify-content: space-between; margin: 0 14px 14px; gap: 10px;">
+                                    <button onclick="copyDashboardPromptText()" style="background: rgba(0,255,136,0.12); color: var(--accent-secondary); border: 1px solid rgba(0,255,136,0.3); padding: 7px 16px; border-radius: 8px; cursor: pointer; display: flex; align-items: center; gap: 6px; font-weight: 700; font-size: 0.8rem; transition: background 0.2s;">
+                                        <span id="dash-copy-icon">📋</span> <span id="dash-copy-text">Copy Prompt</span>
+                                    </button>
+                                    <div style="background: var(--accent-secondary); color: #000; font-weight: 700; font-size: 0.8rem; padding: 7px 18px; border-radius: 20px;">Send ➤</div>
+                                </div>
+                            </div>
+                            <p style="font-size: 0.78rem; color: #8b949e; font-style: italic;">👆 Click <strong style="color: var(--accent-secondary);">Copy Prompt</strong> — paste it into the AI chat and hit Send!</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- STEPS 2–4: compact summary blocks -->
+                <div style="display: flex; flex-direction: column; gap: 10px;">
+
+                    <div style="background: var(--bg-card); border: 1px solid var(--border-color); border-radius: 12px; padding: 14px 20px; display: flex; align-items: center; gap: 16px;">
+                        <div style="background: #ffbd2e; color: #000; width: 28px; height: 28px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 0.85rem; flex-shrink: 0;">2</div>
+                        <span style="font-size: 0.92rem; color: var(--text-main);">🤖 <strong style="color: #fff;">Wait for AI to finish</strong> — then copy the full code</span>
+                    </div>
+
+                    <div style="background: var(--bg-card); border: 1px solid var(--border-color); border-radius: 12px; padding: 14px 20px; display: flex; align-items: center; gap: 16px;">
+                        <div style="background: #a855f7; color: #fff; width: 28px; height: 28px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 0.85rem; flex-shrink: 0;">3</div>
+                        <span style="font-size: 0.92rem; color: var(--text-main);">💾 In VS Code — <strong style="color: #fff;">Select All → Delete → Paste</strong> the new code</span>
+                    </div>
+
+                    <div style="background: var(--bg-card); border: 1px solid var(--border-color); border-radius: 12px; padding: 14px 20px; display: flex; align-items: center; gap: 16px;">
+                        <div style="background: var(--accent-primary); color: #000; width: 28px; height: 28px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 0.85rem; flex-shrink: 0;">4</div>
+                        <span style="font-size: 0.92rem; color: var(--text-main);">🌐 <strong style="color: #fff;">Save</strong> the file → <strong style="color: #fff;">Hard Refresh</strong> the browser → Test it!</span>
+                    </div>
+
+                </div>
+
+            </div>
+        </section>
+
+        <section class="content-section" id="content-c2-claude">
+            <h2 style="font-size: 2.5rem; margin-bottom: 28px; color: var(--accent-primary);">🖨️ Now Let's Make It Printable</h2>
+
+            <!-- Intro -->
+            <div style="background: rgba(0,230,255,0.05); border: 1px solid rgba(0,230,255,0.2); border-radius: 14px; padding: 20px 24px; margin-bottom: 28px;">
+                <p style="font-size: 0.95rem; color: var(--text-main); line-height: 1.7; margin: 0;">
+                    We'll add a <strong style="color: var(--accent-primary);">Print Button</strong> to the dashboard — so users can download or print the report directly from the page. The AI will also set up proper <strong style="color: #fff;">print margins and layout</strong> so everything fits neatly when printed.
+                </p>
+            </div>
+
+            <!-- Steps -->
+            <div style="display: flex; flex-direction: column; gap: 16px;">
+
+                <!-- STEP 1 -->
+                <div style="background: var(--bg-card); border: 1px solid var(--border-color); border-radius: 14px; overflow: hidden;">
+                    <div style="display: flex; align-items: stretch;">
+                        <div style="background: rgba(0,255,136,0.06); border-right: 1px solid rgba(0,255,136,0.15); padding: 20px 22px; display: flex; flex-direction: column; align-items: center; justify-content: center; min-width: 90px; gap: 6px; flex-shrink: 0;">
+                            <div style="background: var(--accent-secondary); color: #000; width: 32px; height: 32px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 1rem;">1</div>
+                            <span style="font-size: 0.7rem; color: var(--accent-secondary); font-weight: 700; text-transform: uppercase; letter-spacing: 1px; text-align: center;">Step</span>
+                        </div>
+                        <div style="padding: 20px 24px; flex-grow: 1;">
+                            <h4 style="color: var(--text-heading); margin-bottom: 10px; font-size: 1.15rem;">💬 Send the next prompt to the AI</h4>
+                            <p style="margin-bottom: 16px; font-size: 0.9rem; color: var(--text-main);">Still in the same AI chat, <strong style="color: #fff;">no file attachment needed</strong>. Paste the prompt below and hit Send.</p>
+
+                            <!-- Prompt box -->
+                            <div style="background: #0d1117; border-radius: 12px; border: 1px solid #30363d; overflow: hidden; max-width: 580px; margin-bottom: 14px;">
+                                <div style="background: #161b22; padding: 8px 14px; border-bottom: 1px solid #30363d; display: flex; align-items: center; gap: 8px;">
+                                    <div style="width: 10px; height: 10px; background: #ff5f56; border-radius: 50%;"></div>
+                                    <div style="width: 10px; height: 10px; background: #ffbd2e; border-radius: 50%;"></div>
+                                    <div style="width: 10px; height: 10px; background: #27c93f; border-radius: 50%;"></div>
+                                    <span style="font-size: 0.75rem; color: #8b949e; margin-left: 6px;">Your message to Claude AI</span>
+                                </div>
+                                <div style="padding: 14px 16px; display: flex; gap: 10px; align-items: flex-start;">
+                                    <div style="width: 26px; height: 26px; border-radius: 50%; background: linear-gradient(135deg, #4c8eda, #6a5acd); display: flex; align-items: center; justify-content: center; font-size: 0.65rem; font-weight: 800; color: #fff; flex-shrink: 0; margin-top: 2px;">You</div>
+                                    <div style="background: #21262d; border-radius: 0 12px 12px 12px; padding: 14px 16px; font-size: 0.87rem; color: #e6edf3; line-height: 1.7; border-left: 3px solid var(--accent-secondary);">
+                                        <strong style="color: #fff;">Do not change any existing code or logic.</strong> Only add on the following new feature:<br><br>
+                                        <span style="color: var(--accent-secondary); font-weight: 700;">Print Button —</span> A button that allows users to print the current dashboard view. When clicked, trigger the browser's print dialog. Optimise the print layout: set proper margins, hide any buttons or UI elements that should not appear on the printed page, and make sure all content fits neatly on the page.<br><br>
+                                        <span style="color: #e6edf3; font-size: 0.82rem;">Give me the full updated code to copy and paste directly into VS Code.</span>
+                                    </div>
+                                </div>
+                                <div style="display: flex; align-items: center; justify-content: space-between; margin: 0 14px 14px; gap: 10px;">
+                                    <button onclick="copyPrintPromptText()" style="background: rgba(0,255,136,0.12); color: var(--accent-secondary); border: 1px solid rgba(0,255,136,0.3); padding: 7px 16px; border-radius: 8px; cursor: pointer; display: flex; align-items: center; gap: 6px; font-weight: 700; font-size: 0.8rem; transition: background 0.2s;">
+                                        <span id="print-copy-icon">📋</span> <span id="print-copy-text">Copy Prompt</span>
+                                    </button>
+                                    <div style="background: var(--accent-secondary); color: #000; font-weight: 700; font-size: 0.8rem; padding: 7px 18px; border-radius: 20px;">Send ➤</div>
+                                </div>
+                            </div>
+                            <p style="font-size: 0.78rem; color: #8b949e; font-style: italic;">👆 Click <strong style="color: var(--accent-secondary);">Copy Prompt</strong> — paste into the AI chat and hit Send!</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- STEPS 2–4: compact -->
+                <div style="display: flex; flex-direction: column; gap: 10px;">
+                    <div style="background: var(--bg-card); border: 1px solid var(--border-color); border-radius: 12px; padding: 14px 20px; display: flex; align-items: center; gap: 16px;">
+                        <div style="background: #ffbd2e; color: #000; width: 28px; height: 28px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 0.85rem; flex-shrink: 0;">2</div>
+                        <span style="font-size: 0.92rem; color: var(--text-main);">🤖 <strong style="color: #fff;">Wait for AI to finish</strong> — then copy the full code</span>
+                    </div>
+                    <div style="background: var(--bg-card); border: 1px solid var(--border-color); border-radius: 12px; padding: 14px 20px; display: flex; align-items: center; gap: 16px;">
+                        <div style="background: #a855f7; color: #fff; width: 28px; height: 28px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 0.85rem; flex-shrink: 0;">3</div>
+                        <span style="font-size: 0.92rem; color: var(--text-main);">💾 In VS Code — <strong style="color: #fff;">Select All → Delete → Paste</strong> the new code</span>
+                    </div>
+                    <div style="background: var(--bg-card); border: 1px solid var(--border-color); border-radius: 12px; padding: 14px 20px; display: flex; align-items: center; gap: 16px;">
+                        <div style="background: var(--accent-primary); color: #000; width: 28px; height: 28px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 0.85rem; flex-shrink: 0;">4</div>
+                        <span style="font-size: 0.92rem; color: var(--text-main);">🌐 <strong style="color: #fff;">Save</strong> the file → <strong style="color: #fff;">Hard Refresh</strong> the browser → Test the Print button!</span>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- CLASS 2 GRADUATION -->
+        <section class="content-section" id="content-c2-grad">
+            <div style="text-align: center; padding: 40px 20px 30px;">
+                <div style="font-size: 4rem; margin-bottom: 16px;">🎉</div>
+                <h2 style="font-size: 2.6rem; color: var(--accent-secondary); margin-bottom: 12px;">That Was Easy, Wasn't It?</h2>
+                <div style="max-width: 520px; margin: 0 auto 28px; display: flex; flex-direction: column; gap: 12px; text-align: left;">
+                    <div style="background: rgba(0,255,136,0.05); border: 1px solid rgba(0,255,136,0.15); border-radius: 10px; padding: 14px 18px; display: flex; gap: 12px; align-items: flex-start;">
+                        <span style="font-size: 1.3rem; flex-shrink: 0;">✅</span>
+                        <span style="font-size: 0.92rem; color: var(--text-main);">You built <strong style="color: #fff;">3 real functions</strong> — Drag &amp; Drop, Dashboard Counter, and a Print Button.</span>
+                    </div>
+                    <div style="background: rgba(0,255,136,0.05); border: 1px solid rgba(0,255,136,0.15); border-radius: 10px; padding: 14px 18px; display: flex; gap: 12px; align-items: flex-start;">
+                        <span style="font-size: 1.3rem; flex-shrink: 0;">💡</span>
+                        <div style="font-size: 0.92rem; color: var(--text-main); line-height: 1.6;">
+                            Think about your real work — <strong style="color: #fff;">scan items, upload documents, log daily entries.</strong><br>
+                            <span style="color: var(--text-sub); font-size: 0.88rem;">All of that can become a live system you build yourself: a dashboard that tracks everything automatically, and a report you can print anytime.</span>
+                        </div>
+                    </div>
+                    <div style="background: rgba(0,255,136,0.05); border: 1px solid rgba(0,255,136,0.15); border-radius: 10px; padding: 14px 18px; display: flex; gap: 12px; align-items: flex-start;">
+                        <span style="font-size: 1.3rem; flex-shrink: 0;">🚀</span>
+                        <span style="font-size: 0.92rem; color: var(--text-main);">Describe what you want → AI builds it → paste it in. <strong style="color: var(--accent-secondary);">That's vibe coding.</strong></span>
+                    </div>
+                </div>
+
+                <div style="display: inline-block; background: rgba(0,255,136,0.08); border: 1px solid rgba(0,255,136,0.3); border-radius: 16px; padding: 10px 28px; margin-bottom: 40px;">
+                    <span style="font-size: 1rem; color: var(--accent-secondary); font-weight: 700;">🏆 Class 2 Complete!</span>
+                </div>
+            </div>
+
+            <!-- Coming up next -->
+            <div style="background: rgba(255,255,255,0.03); border: 1px solid rgba(255,255,255,0.08); border-radius: 16px; padding: 30px; max-width: 520px; margin: 0 auto;">
+                <h3 style="color: #e67e22; margin-bottom: 24px; font-size: 1.3rem; text-align: center;">🚀 Coming up in Class 3:</h3>
+                <div style="display: flex; flex-direction: column; gap: 16px;">
+                    <div style="display: flex; gap: 14px; align-items: flex-start;">
+                        <div style="background: rgba(230,126,34,0.15); color: #e67e22; font-weight: 800; font-size: 0.85rem; width: 28px; height: 28px; border-radius: 50%; display: flex; align-items: center; justify-content: center; flex-shrink: 0; margin-top: 2px;">1</div>
+                        <div>
+                            <strong style="color: #fff; font-size: 0.92rem;">Linking Multiple Pages</strong><br>
+                            <span style="font-size: 0.85rem; color: var(--text-sub);">Build more than one page and connect them — create a proper flow like a login page, a dashboard page, and a report page.</span>
+                        </div>
+                    </div>
+                    <div style="display: flex; gap: 14px; align-items: flex-start;">
+                        <div style="background: rgba(230,126,34,0.15); color: #e67e22; font-weight: 800; font-size: 0.85rem; width: 28px; height: 28px; border-radius: 50%; display: flex; align-items: center; justify-content: center; flex-shrink: 0; margin-top: 2px;">2</div>
+                        <div>
+                            <strong style="color: #fff; font-size: 0.92rem;">Going Live</strong><br>
+                            <span style="font-size: 0.85rem; color: var(--text-sub);">Publish your project to the internet — so anyone with your link can open and use it, from any device.</span>
+                        </div>
+                    </div>
+                    <div style="display: flex; gap: 14px; align-items: flex-start;">
+                        <div style="background: rgba(230,126,34,0.15); color: #e67e22; font-weight: 800; font-size: 0.85rem; width: 28px; height: 28px; border-radius: 50%; display: flex; align-items: center; justify-content: center; flex-shrink: 0; margin-top: 2px;">3</div>
+                        <div>
+                            <strong style="color: #fff; font-size: 0.92rem;">Add Claude Code in VS Code</strong><br>
+                            <span style="font-size: 0.85rem; color: var(--text-sub);">Install the Claude Code extension inside VS Code — chat with AI and edit code in the same window, no more switching between two apps.</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="content-section" id="content-c3-pages">
+            <h2 style="font-size: 2.5rem; margin-bottom: 10px; color: var(--accent-primary);">🔗 Linking Multiple Pages</h2>
+            <p style="font-size: 1.1rem; margin-bottom: 30px; color: var(--text-sub);">Class 3 — Topic 1 — Coming soon.</p>
+        </section>
+
+        <section class="content-section" id="content-c3-live">
+            <h2 style="font-size: 2.5rem; margin-bottom: 10px; color: var(--accent-primary);">🌐 Going Live</h2>
+            <p style="font-size: 1.1rem; margin-bottom: 30px; color: var(--text-sub);">Class 3 — Topic 2 — Coming soon.</p>
+        </section>
+
+        <section class="content-section" id="content-c3-claude">
+            <h2 style="font-size: 2.5rem; margin-bottom: 10px; color: var(--accent-primary);">🤖 Add Claude Code in VS Code</h2>
+            <p style="font-size: 1.1rem; margin-bottom: 30px; color: var(--text-sub);">Class 3 — Topic 3 — Coming soon.</p>
+        </section>
+
     </main>
 
     <script>
-        const navList = document.getElementById('nav-list');
-        const navItems = document.querySelectorAll('.nav-item');
+        const sidebarNav = document.getElementById('sidebar-nav-container');
         const contentTitle = document.getElementById('content-title');
         const progressCounter = document.getElementById('progress-counter');
-        const totalClasses = navItems.length - 1; // Subtract 1 for graduation screen
+        
+        // Track which tabs the user has visited
+        const completedTabs = new Set(['intro']); // Intro is completed by default
+
+        // Function to copy the prompt text
+        function copyPromptText() {
+            const textToCopy = "The attached file is my current webpage. Do not change any existing code or logic. Only add on the following new feature:\n\nDrag & Drop Function — A drag-and-drop zone where users can upload photo files. Once a photo is dropped, display it on the page alongside a text box for the user to write a rating comment.\n\nGive me the full updated code to copy and paste directly into VS Code.";
+            
+            navigator.clipboard.writeText(textToCopy).then(() => {
+                const copyText = document.getElementById('copy-text');
+                const copyIcon = document.getElementById('copy-icon');
+                
+                // Visual feedback
+                copyText.textContent = 'Copied!';
+                copyIcon.textContent = '✅';
+                
+                // Reset after 2 seconds
+                setTimeout(() => {
+                    copyText.textContent = 'Copy Prompt';
+                    copyIcon.textContent = '📋';
+                }, 2000);
+            }).catch(err => {
+                console.error('Failed to copy text: ', err);
+            });
+        }
+
+        // Function to copy the print/report prompt text
+        function copyPrintPromptText() {
+            const textToCopy = "Do not change any existing code or logic. Only add on the following new feature:\n\nPrint Button — A button that allows users to print the current dashboard view. When clicked, trigger the browser's print dialog. Optimise the print layout: set proper margins, hide any buttons or UI elements that should not appear on the printed page, and make sure all content fits neatly on the page.\n\nGive me the full updated code to copy and paste directly into VS Code.";
+
+            navigator.clipboard.writeText(textToCopy).then(() => {
+                const copyText = document.getElementById('print-copy-text');
+                const copyIcon = document.getElementById('print-copy-icon');
+
+                copyText.textContent = 'Copied!';
+                copyIcon.textContent = '✅';
+
+                setTimeout(() => {
+                    copyText.textContent = 'Copy Prompt';
+                    copyIcon.textContent = '📋';
+                }, 2000);
+            }).catch(err => {
+                console.error('Failed to copy text: ', err);
+            });
+        }
+
+        // Function to copy the dashboard prompt text
+        function copyDashboardPromptText() {
+            const textToCopy = "Do not change any existing code or logic. Only add on the following new feature:\n\nDashboard Counter — A dashboard section that displays a live counter showing how many photo files have been uploaded through the drag-and-drop zone. The counter should update automatically each time a new file is dropped.\n\nGive me the full updated code to copy and paste directly into VS Code.";
+
+            navigator.clipboard.writeText(textToCopy).then(() => {
+                const copyText = document.getElementById('dash-copy-text');
+                const copyIcon = document.getElementById('dash-copy-icon');
+
+                copyText.textContent = 'Copied!';
+                copyIcon.textContent = '✅';
+
+                setTimeout(() => {
+                    copyText.textContent = 'Copy Prompt';
+                    copyIcon.textContent = '📋';
+                }, 2000);
+            }).catch(err => {
+                console.error('Failed to copy text: ', err);
+            });
+        }
+
+        // Function to toggle accordion modules
+        function toggleGroup(headerElement) {
+            const groupList = headerElement.nextElementSibling;
+            const arrow = headerElement.querySelector('.toggle-arrow');
+            
+            groupList.classList.toggle('collapsed');
+            
+            if (groupList.classList.contains('collapsed')) {
+                arrow.style.transform = 'rotate(-90deg)';
+            } else {
+                arrow.style.transform = 'rotate(0deg)';
+            }
+        }
 
         function changeClass(event) {
             const clickedItem = event.target.closest('.nav-item');
             if (!clickedItem) return; 
 
             const classTarget = clickedItem.getAttribute('data-class');
+            
+            // Mark tab as completed (if not graduation)
+            if(classTarget !== 'graduation' && classTarget !== 'c2-grad') {
+                completedTabs.add(classTarget);
+            }
 
-            navItems.forEach(item => item.classList.remove('active')); 
+            // Reset all tabs
+            document.querySelectorAll('.nav-item').forEach(item => {
+                item.classList.remove('active');
+                
+                const target = item.getAttribute('data-class');
+                const iconSpan = item.querySelector('.class-status-icon');
+                
+                if(target === 'graduation') return; // Skip changing graduation icon
+
+                // If tab has been visited, mark with checkmark
+                if(completedTabs.has(target)) {
+                    iconSpan.textContent = '✓'; 
+                    iconSpan.style.color = 'var(--accent-secondary)';
+                } else {
+                    iconSpan.textContent = '○';
+                    iconSpan.style.color = '';
+                }
+            }); 
+
+            // Set clicked tab to active
             clickedItem.classList.add('active'); 
+            if(classTarget !== 'graduation' && classTarget !== 'c2-grad') {
+                const activeIconSpan = clickedItem.querySelector('.class-status-icon');
+                activeIconSpan.textContent = '▶';
+                activeIconSpan.style.color = 'var(--accent-primary)';
+            }
 
+            // Switch Content Section
             document.querySelector('.content-section.active').classList.remove('active');
             document.getElementById(`content-${classTarget}`).classList.add('active');
-
             document.querySelector('.content-area').scrollTo({ top: 0, behavior: 'smooth' });
 
-            contentTitle.textContent = clickedItem.textContent.replace('▶', '').replace('○', '').replace('🎓', '').trim();
-            updateProgress(clickedItem);
+            // Update Title (strip out icons and numbers)
+            let titleText = clickedItem.textContent.replace('▶', '').replace('○', '').replace('✓', '').replace('🎓', '').trim();
+            // Optional: Remove "1. ", "2. " prefix from title header for cleaner look
+            titleText = titleText.replace(/^[0-9]+\.\s*/, '');
+            contentTitle.textContent = titleText;
+
+            updateProgress();
 
             // On mobile, close sidebar after picking a tab
             if (isMobile()) {
@@ -1034,19 +1809,54 @@
             }
         }
 
-        function updateProgress(currentItem) {
-            let index = Array.from(navItems).indexOf(currentItem);
-            
-            if (currentItem.getAttribute('data-class') === 'graduation') {
-                 progressCounter.textContent = `Completed: ${totalClasses}/${totalClasses} (Graduated!)`;
-                 progressCounter.style.background = 'rgba(0, 255, 136, 0.2)';
+        function updateProgress() {
+            // Count Class 1
+            const class1Items = document.querySelectorAll('#group-class1 .nav-item:not([data-class="graduation"])');
+            let c1Done = 0;
+            class1Items.forEach(item => {
+                if(completedTabs.has(item.getAttribute('data-class'))) c1Done++;
+            });
+            document.getElementById('progress-class1').textContent = `${c1Done}/${class1Items.length}`;
+
+            // Count Class 2
+            const class2Items = document.querySelectorAll('#group-class2 .nav-item:not([data-class="c2-grad"])');
+            let c2Done = 0;
+            class2Items.forEach(item => {
+                if(completedTabs.has(item.getAttribute('data-class'))) c2Done++;
+            });
+            document.getElementById('progress-class2').textContent = `${c2Done}/${class2Items.length}`;
+
+            // Count Class 3
+            const class3Items = document.querySelectorAll('#group-class3 .nav-item');
+            let c3Done = 0;
+            class3Items.forEach(item => {
+                if(completedTabs.has(item.getAttribute('data-class'))) c3Done++;
+            });
+            document.getElementById('progress-class3').textContent = `${c3Done}/${class3Items.length}`;
+
+            const activeTab = document.querySelector('.nav-item.active').getAttribute('data-class');
+            const isClass2Tab = ['c2-link','c2-live','c2-claude','c2-grad'].includes(activeTab);
+            const isClass3Tab = ['c3-pages','c3-live','c3-claude'].includes(activeTab);
+
+            if (activeTab === 'c2-grad') {
+                progressCounter.textContent = `Overall Completed: ${c1Done + c2Done}/${class1Items.length + class2Items.length} (Graduated Class 2!)`;
+                progressCounter.style.background = 'rgba(0, 255, 136, 0.2)';
+            } else if (activeTab === 'graduation') {
+                progressCounter.textContent = `Overall Completed: ${c1Done + c2Done}/${class1Items.length + class2Items.length} (Graduated Class 1!)`;
+                progressCounter.style.background = 'rgba(0, 255, 136, 0.2)';
+            } else if (isClass3Tab) {
+                progressCounter.textContent = `Class 3 Completed: ${c3Done}/${class3Items.length}`;
+                progressCounter.style.background = 'rgba(0, 230, 255, 0.1)';
+            } else if (isClass2Tab) {
+                progressCounter.textContent = `Class 2 Completed: ${c2Done}/${class2Items.length}`;
+                progressCounter.style.background = 'rgba(0, 230, 255, 0.1)';
             } else {
-                progressCounter.textContent = `Completed: ${index}/${totalClasses}`;
+                progressCounter.textContent = `Completed: ${c1Done}/${class1Items.length}`;
                 progressCounter.style.background = 'rgba(0, 230, 255, 0.1)';
             }
         }
 
-        // Sidebar toggle
+        // Sidebar toggle logic
         const sidebar = document.querySelector('.sidebar');
         const sidebarToggle = document.getElementById('sidebar-toggle');
         const sidebarOverlay = document.getElementById('sidebar-overlay');
@@ -1070,8 +1880,9 @@
             sidebarToggle.textContent = '☰';
         });
 
-        navList.addEventListener('click', changeClass);
-        updateProgress(navItems[0]);
+        // Initialize listeners and progress
+        sidebarNav.addEventListener('click', changeClass);
+        updateProgress();
     </script>
 
 </body>
